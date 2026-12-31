@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Eunsoo Cho, speech AI researcher</title>
-<meta name="description" content="Eunsoo Cho builds speech recognition for phone lines, radio, noise, and non-native and atypical speakers, and is applying to PhD programs for Fall 2027 to work on audio deepfake detection.">
+<meta name="description" content="Eunsoo Cho studies audio deepfake detection over telephone channels. Explore results on Korean, English, and Mandarin speech and work on speech recognition at Selvas AI.">
 <meta name="author" content="Eunsoo Cho">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Eunsoo Cho, speech AI researcher">
-<meta property="og:description" content="Speech recognition for phone lines, radio, noise, and non-native and atypical speakers. Applying to PhD programs for Fall 2027 in audio deepfake detection.">
+<meta property="og:description" content="Eunsoo Cho studies audio deepfake detection over telephone channels. Explore results on Korean, English, and Mandarin speech and work on speech recognition at Selvas AI.">
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -16,10 +16,10 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/text-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/ui-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/site.css?v=20261231">
 <script defer src="assets/js/voice.js"></script>
 <script defer src="assets/js/charts.js"></script>
-<script defer src="assets/js/site.js"></script>
+<script defer src="assets/js/site.js?v=20261231"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -28,7 +28,8 @@
   <div class="topbar-inner">
     <a class="wordmark" href="#top">Eunsoo Cho</a>
     <nav class="topnav" aria-label="Sections">
-      <a href="#plan">Research plan</a>
+      <a href="#research">Deepfake research</a>
+      <a href="#plan">PhD plan</a>
       <a href="#industry">Industry work</a>
       <a href="#graduate">Graduate work</a>
       <a href="#publications">Publications</a>
@@ -44,12 +45,15 @@
   <div class="hero-text">
     <h1 id="name">Eunsoo Cho</h1>
     <p class="pron"><span class="ko-serif" lang="ko">조은수</span> <span class="ipa" title="IPA pronunciation of 조은수">[tɕo.ɯn.su]</span></p>
-    <p class="lede">I build speech recognition for the conditions where it breaks: telephone and radio channels, noise, and non-native and atypical speakers, in Korean, English, and Mandarin. I am applying to PhD programs for Fall 2027 to work on audio deepfake detection under those same conditions.</p>
-    <p class="hero-meta">AI Researcher at Selvas AI in Seoul since 2023. M.S. from the Auditory Intelligence Lab at Sogang University.</p>
+    <p class="lede">I study how telephone channels change which deepfakes get through and which genuine voices get flagged. At Selvas AI in Seoul, I build speech recognizers for Korean, English, and Mandarin.</p>
+    <p class="hero-meta">AI Researcher since 2023. M.S. from the Auditory Intelligence Lab at Sogang University. Applying to PhD programs for Fall 2027.</p>
     <ul class="actions" role="list">
-      <li><a class="button button-solid" href="assets/Eunsoo_Cho_CV.pdf">Download CV</a></li>
-      <li><a class="button" href="mailto:christiefan03@gmail.com">christiefan03@gmail.com</a></li>
-      <li><a class="button" href="https://scholar.google.com/citations?user=f7L3rT4AAAAJ&amp;hl=en">Google Scholar</a></li>
+      <li><a class="button button-solid" href="#research">Research results</a></li>
+      <li><a class="button" href="assets/Eunsoo_Cho_CV.pdf">Download CV</a></li>
+    </ul>
+    <ul class="study-links" role="list">
+      <li><a href="mailto:christiefan03@gmail.com">christiefan03@gmail.com</a></li>
+      <li><a href="https://scholar.google.com/citations?user=f7L3rT4AAAAJ&amp;hl=en">Google Scholar</a></li>
     </ul>
   </div>
 
@@ -77,28 +81,102 @@
       </div>
     </div>
     <figcaption class="sonagram-caption">
-      <p>Synthetic speech of the crudest kind: a formant synthesizer, running in your browser, saying my name. Switch to the phone line and everything outside 300 to 3,400&nbsp;Hz is gone, including most of the hiss of [tɕ] and [s]. A deepfake detector that relies on cues in those bands loses them in exactly the same way. Which cues survive the call is the question I want to work on.</p>
+      <p>A formant synthesizer says my name in your browser. Switch to the phone line to hear what remains between 300 and 3,400&nbsp;Hz. Listen for the hiss in [tɕ] and [s].</p>
     </figcaption>
   </figure>
 </section>
 
+<section class="section wrap" id="research" aria-labelledby="research-title">
+  <div class="research-feature">
+    <div class="research-text">
+      <p class="study-label">Independent research &nbsp;·&nbsp; December 2026</p>
+      <h2 id="research-title">Audio deepfake detection</h2>
+      <p>After simulated G.711 μ-law encoding, MMS-300M gave the genuine Korean recording a higher score in <strong>99.71% of 2,742 same-prompt pairs</strong>. Yet it accepted <strong>182 of 2,538</strong> distinct synthetic clips as genuine.</p>
+      <p>How can both be true? A fake can score below the human recording and still clear the threshold for acceptance. I kept each detector’s threshold fixed and added an 8&nbsp;kHz linear PCM control to separate the effect of encoding from the loss of bandwidth.</p>
+      <p>Moving from PCM to μ-law raised MMS-300M misses <strong>from 121 to 182</strong>. AASIST went from 34 to 32 misses, but still flagged nearly half the genuine recordings.</p>
+      <ul class="study-links" role="list">
+        <li><a href="https://github.com/geronimo03/telephony-spoof-eval/blob/experiment/korean-antispoof/korean/README.md">Korean study</a></li>
+        <li><a href="https://github.com/geronimo03/telephony-spoof-eval#research-index">All experiments on GitHub</a></li>
+      </ul>
+    </div>
+
+    <figure class="channel-study" aria-labelledby="channel-title">
+      <div class="theme-head">
+        <h3 id="channel-title">Korean speech on MiniIMin</h3>
+        <div class="segmented" role="group" aria-label="Show results as" data-research-units hidden>
+          <button type="button" aria-pressed="true" data-unit="rate">Rates</button>
+          <button type="button" aria-pressed="false" data-unit="count">Counts</button>
+        </div>
+      </div>
+      <table class="channel-table" aria-labelledby="channel-title" aria-describedby="channel-note">
+        <thead>
+          <tr><th scope="col">Detector</th><th scope="col">16&nbsp;kHz</th><th scope="col">8&nbsp;kHz <span>PCM</span></th><th scope="col">G.711 <span>μ-law</span></th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="rowgroup" colspan="4">Misses · synthetic clips accepted as genuine <span>(n = 2,538)</span></th></tr>
+          <tr><th scope="row">AASIST</th><td data-count="175">6.90%</td><td data-count="34">1.34%</td><td data-count="32">1.26%</td></tr>
+          <tr><th scope="row">MMS-300M</th><td data-count="96">3.78%</td><td data-count="121">4.77%</td><td data-count="182">7.17%</td></tr>
+        </tbody>
+        <tbody>
+          <tr><th scope="rowgroup" colspan="4">False alarms · genuine clips flagged as fake <span>(n = 457)</span></th></tr>
+          <tr><th scope="row">AASIST</th><td data-count="204">44.64%</td><td data-count="230">50.33%</td><td data-count="228">49.89%</td></tr>
+          <tr><th scope="row">MMS-300M</th><td data-count="0">0%</td><td data-count="0">0%</td><td data-count="0">0%</td></tr>
+        </tbody>
+        <tbody>
+          <tr><th scope="rowgroup" colspan="4">Pairs where the human reading scored higher <span>(n = 2,742)</span></th></tr>
+          <tr><th scope="row">AASIST</th><td data-count="2,104">76.73%</td><td data-count="2,219">80.93%</td><td data-count="2,216">80.82%</td></tr>
+          <tr><th scope="row">MMS-300M</th><td data-count="2,738">99.85%</td><td data-count="2,739">99.89%</td><td data-count="2,734">99.71%</td></tr>
+        </tbody>
+      </table>
+      <figcaption class="figure-note" id="channel-note">I compared each of 457 human readings with six synthetic voices reading the same prompt. The 457 readings cover 423 distinct prompts. I counted each synthetic clip once for misses, even when several people read the same prompt. <a href="https://github.com/geronimo03/telephony-spoof-eval/blob/experiment/korean-antispoof/korean/overall.csv">All eight conditions</a></figcaption>
+    </figure>
+  </div>
+
+  <div class="study-checks">
+    <article>
+      <h3>What if the volume is a clue?</h3>
+      <p>On MiniIMin, the quieter recording was genuine in 91.47% of pairs. After I matched RMS levels at 16&nbsp;kHz, the share of pairs AASIST ranked correctly fell from <strong>76.73% to 58.28%</strong>.</p>
+      <a href="https://github.com/geronimo03/telephony-spoof-eval/blob/experiment/korean-antispoof/korean/README.md#does-a-simple-recording-cue-separate-the-labels">Recording level experiment</a>
+    </article>
+    <article>
+      <h3>Who gets flagged?</h3>
+      <p>At 16&nbsp;kHz, AASIST flagged 63 of 64 genuine clips from one reader and none of 90 from another. MMS-300M flagged <strong>0 of 457</strong> genuine MiniIMin clips but <strong>12 of 100</strong> in a Korean SpeechFake sample.</p>
+      <a href="https://github.com/geronimo03/telephony-spoof-eval/blob/experiment/korean-antispoof/korean/README.md#2-are-the-pooled-error-rates-representative">Speaker and dataset comparisons</a>
+    </article>
+    <article>
+      <h3>Does louder audio help?</h3>
+      <p>I tested 37 English and Mandarin recordings and 148 clones from four systems. At 16&nbsp;kHz and 10&nbsp;dB SNR, doubling the amplitude of the noisy clips cut AASIST’s miss rate by <strong>15.5 percentage points</strong> and raised its false alarm rate by <strong>19.0 points</strong>, averaging over 13 speakers.</p>
+      <a href="https://github.com/geronimo03/telephony-spoof-eval/blob/main/emime/README.md#original-16-khz-results">EMIME replication</a>
+    </article>
+  </div>
+
+  <details class="study-methods">
+    <summary>Study design, limitations and reproducibility</summary>
+    <div class="prose">
+      <p>In my <a href="https://github.com/geronimo03/telephony-spoof-eval/blob/main/noise30/README.md">In-the-Wild noise experiment</a>, both detectors missed the same fake on 22 of 30 noise draws. On <a href="https://github.com/geronimo03/telephony-spoof-eval/blob/main/case28266/README.md">that recording</a>, doubling the waveform changed AASIST’s decisions while MMS-300M was sensitive to how the excerpt ended. I tested those effects on the EMIME recordings at 16&nbsp;kHz and then over <a href="https://github.com/geronimo03/telephony-spoof-eval/blob/main/emime/README.md#telephone-channel-extension">simulated telephone channels</a>. Across the μ-law and A-law tests, fading speech to noise reduced MMS-300M misses by 4.8–6.0 percentage points. The share of pairs where genuine speech outranked its clone also fell, by 7.9–11.3 points.</p>
+      <p>The Korean study used two-second excerpts and thresholds set on In-the-Wild development data. MiniIMin covers ten human speakers and six synthetic voices from one provider. Recording conditions may differ by speaker. These exploratory results cannot isolate a language effect or establish error rates on live calls.</p>
+      <p>I framed the research questions and used OpenAI Codex to implement and run the experiments. The repository includes the <a href="https://github.com/geronimo03/telephony-spoof-eval/blob/experiment/korean-antispoof/korean/DESIGN.md">Korean study design</a>, <a href="https://github.com/geronimo03/telephony-spoof-eval/blob/experiment/korean-antispoof/korean/REPRODUCE.md">reproduction instructions</a> and <a href="https://github.com/geronimo03/telephony-spoof-eval/blob/main/emime/REPRODUCE.md">EMIME protocol</a>.</p>
+    </div>
+  </details>
+</section>
+
 <section class="section wrap" id="plan" aria-labelledby="plan-title">
-  <h2 id="plan-title">Research plan</h2>
+  <h2 id="plan-title">PhD research plan</h2>
   <div class="prose">
-    <p>Three years of building recognizers for 8&nbsp;kHz calls, radio, and noise taught me how much a channel changes speech. Fraud with synthetic voices happens over the phone. In a PhD, I want to study how audio deepfake detectors behave on that kind of speech, with three questions.</p>
+    <p>My simulations leave a practical question open. When can a detector make a reliable judgment about a Korean phone call, and when should it defer?</p>
   </div>
   <ol class="questions" role="list">
     <li>
-      <h3>Does the channel fool the detector?</h3>
-      <p>Pass the same genuine and synthetic utterances through telephone and radio channels, fix the decision threshold, and count the two errors separately: genuine speech flagged as fake, and fakes that get through.</p>
+      <h3>Do the effects survive a real call?</h3>
+      <p>With participants’ consent, record both ends of calls and compare the received speech with a digital simulation of the same utterance. Measure how often the two channels produce different decisions at a fixed threshold.</p>
     </li>
     <li>
-      <h3>What about generators it has never seen?</h3>
-      <p>Break missed detections down by generator family, instead of reporting one pooled error rate that hides which systems get through.</p>
+      <h3>Which cues transfer to new voices?</h3>
+      <p>Match genuine speech and clones by speaker and text, vary recording levels independently of class, and hold out entire synthesis systems. Report errors separately for each speaker and generator.</p>
     </li>
     <li>
-      <h3>Does it hold up in Korean?</h3>
-      <p>Korean speech over Korean phone networks, against Korean-language voice synthesis, as one concrete non-English case where the detector's training data and the real calls differ.</p>
+      <h3>When should the detector defer?</h3>
+      <p>Calibrate on a separate set of Korean calls. On new speakers, measure how many missed fakes and false alarms a review policy prevents for each additional call sent to a human reviewer.</p>
     </li>
   </ol>
   <div class="prose">
@@ -106,7 +184,7 @@
     <ul class="bring">
       <li>Production ASR for 8&nbsp;kHz calls and radio, including an 11,000-hour training set I rebuilt from undocumented legacy data.</li>
       <li>About 4,180 hours of TTS training speech that I generated and augmented for three domain-adaptation projects.</li>
-      <li>A habit of reporting what each gain costs: general-domain regressions, and closed-set versus open-set gaps.</li>
+      <li>Experience measuring how <a href="#industry">domain adaptation</a> affects general speech and how <a href="#graduate">grammar constraints</a> affect spontaneous speech.</li>
       <li>Korean (native), English (fluent), and Mandarin Chinese (conversational).</li>
     </ul>
   </div>
@@ -804,10 +882,11 @@
     </div>
     <ul class="footer-links" role="list">
       <li><a href="mailto:christiefan03@gmail.com">christiefan03@gmail.com</a></li>
+      <li><a href="#research">Audio deepfake research</a></li>
       <li><a href="assets/Eunsoo_Cho_CV.pdf">CV (PDF)</a></li>
       <li><a href="https://scholar.google.com/citations?user=f7L3rT4AAAAJ&amp;hl=en">Google Scholar</a></li>
     </ul>
-    <p class="footer-fine">Updated November 2026. No cookies, trackers, or analytics. The speech on this page is synthesized in your browser.</p>
+    <p class="footer-fine">Updated December 2026. No cookies, trackers, or analytics. The speech on this page is synthesized in your browser.</p>
   </div>
 </footer>
 </body>

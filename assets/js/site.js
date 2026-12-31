@@ -8,6 +8,22 @@
 
   $$('[data-enhanced]').forEach(function (n) { n.hidden = false; });
 
+  /* MiniIMin rates are readable even when scripting is disabled. */
+  var units = $('[data-research-units]');
+  if (units) {
+    var cells = $$('.channel-table td[data-count]');
+    cells.forEach(function (cell) { cell.dataset.rate = cell.textContent; });
+    $$('button[data-unit]', units).forEach(function (button) {
+      button.addEventListener('click', function () {
+        $$('button', units).forEach(function (b) {
+          b.setAttribute('aria-pressed', String(b === button));
+        });
+        cells.forEach(function (cell) { cell.textContent = cell.dataset[button.dataset.unit]; });
+      });
+    });
+    units.hidden = false;
+  }
+
   /* Top bar: hairline once the page scrolls, and the current section in the nav. */
   var bar = $('.topbar');
   function onScroll() { bar.classList.toggle('is-scrolled', window.scrollY > 8); }
